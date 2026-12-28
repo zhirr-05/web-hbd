@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8f4fa">
+  <meta name="description" content="Sebuah kejutan ulang tahun yang manis dan penuh kenangan untuk Alinn.">
+  <meta property="og:title" content="Selamat Ulang Tahun ke-18, Alinn Sayang!">
+  <meta property="og:description" content="Buka kejutan kecil yang dibuat khusus untuk Alinn.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Selamat Ulang Tahun ke-18, Alinn Sayang!</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #eaf4f8;
+      --foreground: #29394f;
+      --primary: #d94382;
+      --primary-foreground: #fffafc;
+      --muted-foreground: #68778b;
+      --ice: #cceaf6;
+      --ice-deep: #7eafd0;
+      --blush: #f7dfe8;
+      --night: #202b49;
+      --snow: #fffdf7;
+      --accent: #f4cb76;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--background); color: var(--foreground); font-family: "Trebuchet MS", Arial, sans-serif; }
+    button { font: inherit; -webkit-tap-highlight-color: transparent; }
+    .birthday-page { min-height: 100vh; overflow: hidden; background: var(--background); isolation: isolate; }
+    .opening { min-height: 100vh; min-height: 100svh; position: relative; display: grid; place-items: center; padding: 4rem 1.5rem 2rem; text-align: center; }
+    .opening::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 50% 20%, var(--snow), transparent 34%), linear-gradient(180deg, var(--ice), var(--background) 70%); }
+    .opening-copy { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; }
+    .eyebrow, .section-kicker { display: flex; align-items: center; justify-content: center; gap: .45rem; margin: 0 0 1rem; color: var(--primary); font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow svg, .section-kicker svg { width: .9rem; height: .9rem; }
+    .opening h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(4.1rem, 19vw, 7.5rem); font-weight: 400; line-height: .73; }
+    .opening h1 em, h2 em { color: var(--primary); font-weight: 400; }
+    .age-line { margin: 1.6rem 0 1.8rem; color: var(--muted-foreground); font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; font-style: italic; }
+    .celebration-button { display: inline-flex; min-height: 2.5rem; align-items: center; justify-content: center; gap: .55rem; padding: .55rem 2rem; border: 0; border-radius: .5rem; background: var(--primary); color: var(--primary-foreground); box-shadow: 0 10px 30px rgb(217 67 130 / 25%); font-size: .9rem; font-weight: 700; cursor: pointer; transition: transform .18s ease, background .18s ease; }
+    .celebration-button:hover { background: #c93674; transform: translateY(-2px); }
+    .celebration-button:focus-visible { outline: 3px solid var(--ice-deep); outline-offset: 3px; }
+    .snowman-stage { height: 15rem; margin-top: 1.5rem; display: grid; place-items: end center; }
+    .opening-snowman { width: 100%; max-width: 11rem; height: auto; display: block; }
+    .snowman { position: relative; width: 9rem; height: 14rem; filter: drop-shadow(0 1rem 1.4rem rgb(126 175 208 / 25%)); }
+    .snowman-head { position: absolute; top: 1.5rem; left: 2.25rem; z-index: 3; width: 4.6rem; height: 4.9rem; border-radius: 48% 52% 48% 52%; background: var(--snow); border: 2px solid rgb(126 175 208 / 32%); }
+    .snowman-hair { position: absolute; top: -1.55rem; left: 1.25rem; color: var(--night); font-size: 2rem; transform: rotate(-22deg); }
+    .snowman-eye { position: absolute; top: 1.15rem; width: .43rem; height: .55rem; background: var(--night); border-radius: 50%; }
+    .snowman-eye-left { left: 1.15rem; } .snowman-eye-right { right: 1.15rem; }
+    .snowman-nose { position: absolute; top: 1.7rem; left: 2rem; width: 2.1rem; height: .6rem; background: var(--accent); clip-path: polygon(0 15%,100% 50%,0 85%); transform: rotate(8deg); }
+    .snowman-smile { position: absolute; top: 2.55rem; left: 1.45rem; color: var(--night); font-size: 1.55rem; }
+    .snowman-body { position: absolute; top: 5.6rem; left: 1.45rem; width: 6.2rem; height: 6.6rem; display: flex; flex-direction: column; align-items: center; gap: .65rem; padding-top: 1.2rem; border-radius: 48% 52% 45% 55%; background: var(--snow); border: 2px solid rgb(126 175 208 / 32%); color: var(--night); font-size: .48rem; }
+    .snowman-arm { position: absolute; z-index: 0; top: 7.4rem; width: 4.4rem; height: 3px; background: var(--night); transform-origin: center; }
+    .snowman-arm::after { content: ""; position: absolute; right: 0; width: 1.2rem; height: 3px; background: var(--night); transform: rotate(-35deg); transform-origin: right; }
+    .snowman-arm-left { left: -.65rem; transform: rotate(28deg); } .snowman-arm-right { right: -.55rem; transform: rotate(-42deg); }
+    .snowman-feet { position: absolute; bottom: .7rem; left: 2.1rem; display: flex; gap: .4rem; }
+    .snowman-feet span { width: 2.15rem; height: 1rem; border-radius: 50%; background: var(--snow); border: 2px solid rgb(126 175 208 / 32%); }
+    .opening-arrow { position: absolute; bottom: 1.25rem; width: 1.25rem; color: var(--ice-deep); animation: bob 1.6s ease-in-out infinite; }
+    .snowfall { position: fixed; inset: 0; z-index: 0; opacity: .85; pointer-events: none; overflow: hidden; }
+    .snow { position: absolute; top: -2rem; color: var(--snow); opacity: .8; animation: snowfall 9s linear infinite; user-select: none; }
+    .snow-1 { left: 8%; animation-delay: -1s; } .snow-2 { left: 24%; animation-delay: -5s; animation-duration: 11s; } .snow-3 { left: 43%; animation-delay: -7s; } .snow-4 { left: 61%; animation-delay: -3s; animation-duration: 12s; } .snow-5 { left: 78%; animation-delay: -8s; } .snow-6 { left: 92%; animation-delay: -4s; animation-duration: 10s; }
+    .birthday-story { animation: reveal .7s ease both; }
+    .birthday-story > :is(div, footer) > * { position: relative; }
+    .h2-balance { text-wrap: balance; }
+    .intro-band, .reasons, .memories-section, .video-section, .wish-section, footer { padding: 5.5rem 1.35rem; }
+    .intro-band { text-align: center; background: var(--night); color: var(--snow); }
+    .tiny-spark { display: inline-grid; place-items: center; width: 2.8rem; height: 2.8rem; margin-bottom: 1rem; border: 1px solid rgb(255 253 247 / 45%); border-radius: 50%; color: var(--accent); font-size: 1.2rem; }
+    .intro-band > p:first-of-type { color: var(--ice); font-size: .7rem; font-weight: 800; letter-spacing: .2em; }
+    .birthday-story h2 { margin: .8rem 0 1.5rem; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.65rem, 12vw, 5.6rem); font-weight: 400; line-height: .96; }
+    .intro-copy { max-width: 36rem; margin: 0 auto; color: rgb(255 253 247 / 76%); font-size: .95rem; line-height: 1.8; }
+    .reasons { background: var(--snow); }
+    .reasons > h2, .memories-section > h2 { text-align: center; }
+    .reason-list { max-width: 44rem; margin: 3rem auto 0; border-top: 1px solid #c9d6df; }
+    .reason-list article { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: 1.6rem 0; border-bottom: 1px solid #c9d6df; }
+    .reason-list article > span { color: var(--primary); font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; font-style: italic; }
+    .reason-list h3 { margin: 0 0 .4rem; font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; font-weight: 400; }
+    .reason-list p { margin: 0; color: var(--muted-foreground); font-size: .85rem; line-height: 1.6; }
+    .memories-section { background: var(--blush); }
+    .memory-grid { max-width: 62rem; margin: 3rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; align-items: start; }
+    .memory { margin: 0; padding: .45rem .45rem .85rem; background: var(--snow); box-shadow: 0 .8rem 1.8rem rgb(41 57 79 / 12%); transform: rotate(-1.8deg); }
+    .memory:nth-child(even) { transform: rotate(2deg) translateY(1.2rem); } .memory:nth-child(3n) { transform: rotate(1deg); }
+    .memory img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+    .memory figcaption { padding: .75rem .35rem 0; color: var(--muted-foreground); font-family: Georgia, "Times New Roman", serif; font-size: .8rem; font-style: italic; line-height: 1.35; }
+    .video-section { display: grid; gap: 2.5rem; background: var(--ice); }
+    .video-copy { text-align: center; }
+    .video-copy > p:last-child { max-width: 28rem; margin: 0 auto; color: var(--muted-foreground); line-height: 1.7; }
+    .video-section video { display: block; width: min(100%, 30rem); margin: 0 auto; aspect-ratio: 4 / 3; object-fit: cover; border: .55rem solid var(--snow); border-radius: .75rem; box-shadow: 0 1.2rem 2.5rem rgb(32 43 73 / 20%); }
+    .letter-section { padding: 5.5rem 1.35rem; text-align: center; background: linear-gradient(180deg, var(--ice), var(--background) 70%); }
+    .letter-section h2 { text-align: center; }
+    .letter-card { position: relative; max-width: 40rem; margin: 2.6rem auto 0; padding: 2.2rem 1.3rem 1.8rem; text-align: left; background: var(--snow); border: 1px solid rgb(126 175 208 / 24%); border-radius: .75rem; box-shadow: 0 1.3rem 3rem rgb(32 43 73 / 15%); }
+    .letter-card::before { content: ""; position: absolute; inset: .4rem; pointer-events: none; border: 1px dashed rgb(126 175 208 / 32%); border-radius: .5rem; }
+    .letter-line { margin: 0 0 1.3rem; color: var(--foreground); font-family: Georgia, "Times New Roman", serif; font-size: 1rem; line-height: 1.85; opacity: 0; transform: translateY(1.1rem); transition: opacity .65s ease, transform .65s ease; }
+    .letter-line.letter-shown { opacity: 1; transform: none; }
+    .letter-closing { margin: .4rem 0 0 !important; color: var(--primary); font-size: 1.1rem; font-style: italic; font-weight: 700; text-align: center; }
+    .letter-seal { display: block; margin-top: 1.6rem; color: var(--ice-deep); font-size: .95rem; letter-spacing: .35em; text-align: center; }
+    .wish-section { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: var(--snow); }
+    .wish-section .snowman { transform: scale(.65); height: 10.5rem; margin-top: -2rem; }
+    .wish-section h2 { margin-bottom: 2rem; }
+    .wish-note { max-width: 36rem; padding: 1.8rem 1.3rem; background: var(--blush); border: 1px solid rgb(217 67 130 / 22%); border-radius: .75rem; animation: reveal .6s ease both; }
+    .wish-note p { margin: .9rem 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; line-height: 1.7; }
+    .wish-heart { color: var(--primary); font-size: 1.5rem; }
+    footer { text-align: center; background: var(--primary); color: var(--primary-foreground); }
+    footer p { margin: 0; font-size: .67rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; opacity: .8; }
+    footer h2 { margin: 1.2rem 0 !important; }
+    footer span { font-family: Georgia, "Times New Roman", serif; font-size: .9rem; font-style: italic; opacity: .85; }
+    @keyframes snowfall { to { transform: translate3d(2rem, 110vh, 0) rotate(360deg); } }
+    @keyframes bob { 50% { transform: translateY(.5rem); } }
+    @keyframes reveal { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
+    @media (min-width: 760px) {
+      .opening { grid-template-columns: 1fr 1fr; text-align: left; padding-inline: 8vw; }
+      .opening-copy { align-items: flex-start; } .eyebrow { justify-content: flex-start; }
+      .opening h1 { font-size: clamp(6.5rem, 12vw, 10rem); }
+      .snowman-stage { height: 32rem; align-items: center; } .snowman-stage .snowman { transform: scale(1.65); }
+      .intro-band, .reasons, .memories-section, .video-section, .letter-section, .wish-section, footer { padding: 8rem max(2rem, 8vw); }
+      .letter-card { padding: 3rem 2.4rem 2.4rem; } .letter-line { font-size: 1.08rem; }
+      .memory-grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+      .memory-1 { grid-column: span 2; } .memory-1 img { aspect-ratio: 1 / 1; }
+      .memory-6 { grid-column: span 2; } .memory-6 img { aspect-ratio: 3 / 2; }
+      .video-section { grid-template-columns: 1fr 1fr; align-items: center; }
+      .video-copy { text-align: left; } .video-copy .section-kicker { justify-content: flex-start; }
+      .video-copy > p:last-child { margin: 0; }
+    }
+    @media (max-width: 759.98px) { .memory-7 { grid-column: 1 / -1; justify-self: center; width: calc(50% - .375rem); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .letter-line { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="birthday-page">
+    <div class="snowfall" aria-hidden="true"></div>
+    <section class="opening" aria-label="Kejutan ulang tahun">
+      <div class="opening-copy">
+        <p class="eyebrow"><span aria-hidden="true">❄</span> a little surprise for</p>
+        <h1><em>sayang</em></h1>
+        <p class="age-line">eighteen looks cute on you</p>
+        <button class="celebration-button" id="open-gift" type="button"><span aria-hidden="true">🎁</span> Buka hadiahnya</button>
+      </div>
+      <div class="snowman-stage"><img src="143606.png" alt="Foto sayang" class="opening-snowman"></div></div>
+      <span class="opening-arrow" aria-hidden="true">⌄</span>
+    </section>
+
+    <section class="birthday-story" id="birthday-story" hidden>
+      <div class="intro-band">
+        <span class="tiny-spark" aria-hidden="true">✧</span>
+        <p>28 · 12 · 2026</p>
+        <h2>Happy 18th Birthday,<br><em>sayangku Alinn!</em></h2>
+        <p class="intro-copy">Hari ini dunia jadi sedikit lebih hangat, karena manusia paling baik, lucuu, cantikkk, dan imuttt kesayangan aku sudah resmi 18 tahun.</p>
+      </div>
+      <div class="reasons">
+        <p class="section-kicker">18 tahun penuh warna</p>
+        <h2 class="h2-balance">Hal-hal kecil yang aku suka dari kamu</h2>
+        <div class="reason-list">
+          <article><span>01</span><div><h3>Hatimu yang baik</h3><p>Kamu selalu punya cara sederhana untuk bikin orang lain merasa disayang.</p></div></article>
+          <article><span>02</span><div><h3>Senyummu yang lucu</h3><p>Satu senyum kamu cukup buat bikin hari aku jauh lebih ringan.</p></div></article>
+          <article><span>03</span><div><h3>Semua versi dirimu</h3><p>Mau cantik, manja, random, atau malu-malu—semuanya tetap Alinn favorit aku.</p></div></article>
+        </div>
+      </div>
+      <div class="memories-section">
+        <p class="section-kicker">our little memories</p>
+        <h2>Alinn, through<br>my favorite moments</h2>
+        <div class="memory-grid">
+          <figure class="memory memory-1"><img src="https://sweeteightteennsayanggg.lovable.app/__l5e/assets-v1/bdf97672-5166-494c-aa20-1d44ec9b99b0/IMG-20260320-WA0013.jpg" alt="Kenangan manis Alinn 1" width="300" height="400" loading="lazy"><figcaption>Senyummu dari dulu selalu bikin hari jadi lebih cerah.</figcaption></figure>
+          <figure class="memory memory-2"><img src="https://sweeteightteennsayanggg.lovable.app/__l5e/assets-v1/c0c4a99a-8464-43c3-94fb-cdde05f8d655/IMG-20260807-WA0185.jpg" alt="Kenangan manis Alinn 2" width="300" height="400" loading="lazy"><figcaption>Si paling lucu dan imuttt sedunia!</figcaption></figure>
+          <figure class="memory memory-3"><img src="https://sweeteightteennsayanggg.lovable.app/__l5e/assets-v1/41fee430-7bb2-4e12-b228-7cd4efd1befd/IMG-20260807-WA0186.jpg" alt="Kenangan manis Alinn 3" width="300" height="400" loading="lazy"><figcaption>Cantiknya sayang, bahkan saat gaya paling random.</figcaption></figure>
+          <figure class="memory memory-4"><img src="https://sweeteightteennsayanggg.lovable.app/__l5e/assets-v1/df877790-7a63-4b72-839f-04ef7c6414fc/IMG-20260811-WA0119.jpg" alt="Kenangan manis Alinn 4" width="300" height="400" loading="lazy"><figcaption>Setiap versi kamu selalu jadi favorit aku.</figcaption></figure>
+          <figure class="memory memory-5"><img src="https://sweeteightteennsayanggg.lovable.app/__l5e/assets-v1/592374b9-c22f-4dba-981b-64608f5de2e1/IMG-20260828-WA0151.jpg" alt="Kenangan manis Alinn 5" width="300" height="400" loading="lazy"><figcaption>Main character yang selalu bersinar.</figcaption></figure>
+          <figure class="memory memory-6"><img src="https://sweeteightteennsayanggg.lovable.app/__l5e/assets-v1/0ebd716a-5899-4d89-8d7a-99bf0cd9f1ac/IMG-20260923-WA0099.jpg" alt="Kenangan manis Alinn 6" width="300" height="400" loading="lazy"><figcaption>Manis, hangat, dan bikin nyaman.</figcaption></figure>
+          <figure class="memory memory-7"><img src="https://sweeteightteennsayanggg.lovable.app/__l5e/assets-v1/13f0eb80-bb13-4bb9-9b21-a1e7d94d8f41/IMG-20260923-WA0102.jpg" alt="Kenangan manis Alinn 7" width="300" height="400" loading="lazy"><figcaption>Kalau sama kamu, hal sederhana jadi kenangan indah.</figcaption></figure>
+        </div>
+      </div>
+      <div class="video-section">
+        <div class="video-copy"><p class="section-kicker"><span aria-hidden="true">▶</span> press play, sayang</p><h2>Satu kenangan<br>yang bergerak</h2><p>Simpan momen ini baik-baik, seperti aku menyimpan semua hal kecil tentang kamu.</p></div>
+        <video controls playsinline preload="none" poster="https://sweeteightteennsayanggg.lovable.app/__l5e/assets-v1/1321a5b4-2492-4791-8412-902fbdcdf7bc/video-poster.jpg">
+          <source src="https://sweeteightteennsayanggg.lovable.app/__l5e/assets-v1/43f9e7c8-454b-4ffa-a885-38ea4bdffb58/semua-aku-di-rayakan.mp4" type="video/mp4">
+          Browser kamu belum mendukung video ini.
+        </video>
+      </div>
+      <div class="letter-section">
+        <p class="section-kicker"><span aria-hidden="true">❄</span> a letter for you</p>
+        <h2>happy birthdayyy,<br><em>alinnn</em> ☃️🤍</h2>
+        <div class="letter-card">
+          <p class="letter-line">selamat ulang tahun yang ke-18 yaa, sayanggg. akhirnya 18 juga. satu angka lagi bertambah, tapi buat aku kamu tetap Alinn yang sama. yang lucu, random, kadang manja, kadang keras kepala, dan entah kenapa selalu punya cara sendiri buat bikin aku senyum ☃️🤍</p>
+          <p class="letter-line">aku sebenarnya masih suka bingung kalau disuruh menjelaskan kenapa aku bisa sesayang ini sama kamu. mungkin karena kamu punya cara sendiri buat bikin hari-hari aku terasa lebih berarti. kadang cuma ngobrol hal random, ketawa karena sesuatu yang nggak jelas, atau sekadar tahu kamu baik-baik aja, itu udah cukup bikin aku seneng. bahkan chat kamu yang cuma "iya" pun kadang bisa bikin aku senyum sendiri ☃️</p>
+          <p class="letter-line">makasih yaa karena selama ini kamu udah jadi bagian dari banyak cerita aku. makasih karena udah mau nemenin aku, ngertiin aku, dan tetap ada meskipun aku kadang masih banyak kurangnya. kita mungkin nggak selalu punya hari yang sempurna. kita pernah beda pikiran, salah paham, capek, dan punya masalah masing-masing. tapi aku tetap bersyukur karena di setiap proses itu, aku bisa menjalaninya sama kamu ☃️🤍</p>
+          <p class="letter-line">aku seneng banget bisa kenal kamu sedekat ini. bisa tahu sisi kamu yang mungkin nggak semua orang tahu. dan semakin aku kenal kamu, semakin aku sadar kalau ada banyak hal kecil dari diri kamu yang aku sayang. cara kamu cerita, cara kamu bercanda, cara kamu ngambek, bahkan hal-hal random yang kadang nggak masuk akal ☃️</p>
+          <p class="letter-line">di usia 18 ini, kamu mungkin bakal menemukan banyak hal baru. mungkin ada hal yang berubah, ada yang terasa sulit, dan ada juga hal yang bikin kamu bangga sama diri sendiri. apa pun yang nanti kamu lewati, aku pengin tetap ada di samping kamu sebisaku. dengerin cerita kamu, nemenin kamu ketika capek, ketawa bareng kamu, dan terus belajar jadi pasangan yang lebih baik buat kamu ☃️🤍</p>
+          <p class="letter-line">makasih udah lahir dan akhirnya ketemu sama aku. dari sekian banyak orang di dunia, aku seneng banget ternyata salah satu cerita hidup kamu ada aku di dalamnya ☃️</p>
+          <p class="letter-line">selamat datang di usia 18, Alinn. nikmati prosesnya, jalani pelan-pelan, dan tetap jadi diri kamu sendiri. aku cuma berharap di banyak cerita yang akan kamu punya setelah ini, aku masih boleh jadi salah satu bagian kecil di dalamnya ☃️🤍</p>
+          <p class="letter-line letter-closing">aku sayang kamu. happy 18th birthday, sayanggg ☃️🤍</p>
+          <span class="letter-seal" aria-hidden="true">☃️ 🤍 ☃️</span>
+        </div>
+      </div>
+      <div class="wish-section">
+        <div class="snowman" role="img" aria-label="Boneka salju lucu yang melambai">
+          <span class="snowman-arm snowman-arm-left"></span><span class="snowman-arm snowman-arm-right"></span>
+          <div class="snowman-head"><span class="snowman-hair">〽</span><span class="snowman-eye snowman-eye-left"></span><span class="snowman-eye snowman-eye-right"></span><span class="snowman-nose"></span><span class="snowman-smile">⌣</span></div>
+          <div class="snowman-body"><span>●</span><span>●</span><span>●</span></div><div class="snowman-feet"><span></span><span></span></div>
+        </div>
+        <p class="section-kicker">make a wish</p>
+        <h2>Untuk umur<br><em>delapan belasmu</em></h2>
+        <button class="celebration-button" id="open-wish" type="button"><span aria-hidden="true">✧</span> Buka doa kecilku</button>
+        <div class="wish-note" id="wish-note" hidden><span class="wish-heart" aria-hidden="true">♥</span><p>Semoga di umur 18 ini, semua langkahmu dipenuhi hal baik. Semoga kamu selalu dikelilingi cinta, diberi banyak alasan untuk tersenyum, dan semua mimpi kecilmu pelan-pelan jadi nyata. Jangan pernah lupa kalau kamu sangat berharga—dan selalu punya aku yang sayang banget sama kamu.</p></div>
+      </div>
+      <footer><p>made with lots of love &amp; warm hugs</p><h2>Selamat 18 tahun,<br>Alinn sayang ♡</h2><span>— dari aku, yang selalu sayang kamu</span></footer>
+    </section>
+  </main>
+  <script>
+    const snowField = document.querySelector('.snowfall');
+    for (let i = 0; i < 18; i += 1) {
+      const flake = document.createElement('span');
+      flake.className = `snow snow-${(i % 6) + 1}`;
+      flake.setAttribute('aria-hidden', 'true');
+      flake.textContent = '❄';
+      flake.style.left = `${(i * 37 + 8) % 100}%`;
+      flake.style.animationDelay = `${-(i * 1.7 % 10)}s`;
+      flake.style.fontSize = `${0.65 + (i % 4) * 0.18}rem`;
+      snowField.appendChild(flake);
+    }
+    const story = document.getElementById('birthday-story');
+    document.getElementById('open-gift').addEventListener('click', () => {
+      story.hidden = false;
+      window.setTimeout(() => story.scrollIntoView({ behavior: 'smooth' }), 450);
+    });
+    const wishButton = document.getElementById('open-wish');
+    const wishNote = document.getElementById('wish-note');
+    wishButton.addEventListener('click', () => {
+      wishNote.hidden = false;
+      wishButton.hidden = true;
+    });
+    const letterCard = document.querySelector('.letter-card');
+    const letterLines = [...document.querySelectorAll('.letter-line')];
+    const revealLetter = () => letterLines.forEach((line, index) => {
+      line.classList.add('letter-shown');
+      line.style.transitionDelay = `${Math.min(index * 110, 770)}ms`;
+    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          revealLetter();
+          observer.disconnect();
+        }
+      }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+      observer.observe(letterCard);
+    } else {
+      revealLetter();
+    }
+  </script>
+</body>
+</html>
